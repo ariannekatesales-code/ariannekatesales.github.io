@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Monthsary 💖</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: #333;
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+}
+
+/* 🌷 Lock Screen */
+#lockScreen {
+    height: 100vh;
+    background: url("photo2.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#lockScreen::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+.lock-box {
+    position: relative;
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 1;
+}
+
+.lock-box input {
+    padding: 10px;
+    width: 90%;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.lock-box button {
+    padding: 10px 20px;
+    background: #ff5e7e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.lock-box button:hover {
+    background: #ff3b64;
+}
+
+/* 🌷 Main */
+#mainContent {
+    display: none;
+    padding: 30px;
+}
+
+.section {
+    background: white;
+    margin: 30px auto;
+    max-width: 800px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.tulips {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* 🎁 Box */
+.box {
+    width: 250px;
+    height: 180px;
+    margin: 20px auto;
+    background: #ff5e7e;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.lid {
+    width: 100%;
+    height: 50%;
+    background: #ff3b64;
+    position: absolute;
+    top: 0;
+    transition: 1s;
+}
+
+.open .lid {
+    top: -100%;
+}
+
+/* 📸 Photos */
+.photos {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.photos img {
+    width: 200px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 💌 Buttons */
+.open-btn {
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #ff5e7e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.open-btn:hover {
+    background: #ff3b64;
+}
+
+/* 💌 Letter */
+#letter {
+    display: none;
+}
+
+h1, h2 {
+    color: #ff3b64;
+}
+
+/* 🌷 Floating Tulips */
+.tulip {
+    position: fixed;
+    bottom: -50px;
+    font-size: 35px;
+    animation: floatUp 6s linear infinite;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOCK -->
+<div id="lockScreen">
+    <div class="lock-box">
+
+        <div class="tulips">🌷🌷🌷</div>
+
+        <h2>Unlock the Surprise 💖</h2>
+        <p>Enter our monthsary date</p>
+
+        <input type="password" id="password" placeholder="MM-DD-YYYY">
+
+        <button onclick="checkPassword()">Unlock</button>
+
+        <p id="error" style="color:red;"></p>
+
+    </div>
+</div>
+
+
+<!-- 💖 MAIN -->
+<div id="mainContent">
+
+<h1>Happy Monthsary, My Love 💕</h1>
+
+
+<!-- 🎁 BOX -->
+<div class="section">
+
+    <div class="tulips">🌷🌷🌷</div>
+
+    <h2>Open Your Surprise 🎁</h2>
+
+    <div class="box" id="box">
+        <div class="lid"></div>
+    </div>
+
+    <button class="open-btn" onclick="openBox()">Open the Box</button>
+
+</div>
+
+
+<!-- 💗 APPRECIATION -->
+<div id="appreciation" class="section" style="display:none;">
+
+    <div class="tulips">🌷🌷🌷</div>
+
+    <h2>Appreciation Part 💗</h2>
+
+    <p>
+        Thank you for being my safe place, my happiness, and my love.
+        Every moment with you is special.
+    </p>
+
+    <!-- Photos 1–3 -->
+    <div class="photos">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+    </div>
+
+    <button class="open-btn" onclick="openLetter()">Open My Letter 💌</button>
+
+</div>
+
+
+<!-- 💌 LETTER -->
+<div id="letter" class="section">
+
+    <div class="tulips">🌷🌷🌷</div>
+
+    <h2>My Letter for You 💖</h2>
+
+    <!-- Photos 4–6 -->
+    <div class="photos">
+        <img src="photo4.jpg">
+        <img src="photo5.jpg">
+        <img src="photo6.jpg">
+    </div>
+
+    <p style="text-align:left; margin-top:20px; line-height:1.6;">
+
+Happy monthsary, bebi. First time ko gumawa ng ganito, and honestly, medyo cringe siya for me kasi hindi talaga ako sanay, pero galing ’to sa puso ko, ha. You’re more than special to me baby, and I truly believe you deserve something special.
+<br><br>
+
+It’s been two months, bebi, and nothing has changed about how I feel for you. You’re still the person I admire and love, since day one.
+<br><br>
+
+I just want to appreciate you, bab, for always doing your best to make me happy. All your efforts are seen, babi. And thank you for appreciating my efforts too.
+<br><br>
+
+Despite the distance, you never fail to make me feel special every single day.
+<br><br>
+
+Please know, bebi, that no matter what you do and no matter what achievements you have, I will always be proud of you.
+<br><br>
+
+Everything will pay off, mahal. Malayo pa pero malayo na.
+<br><br>
+
+I’m always here to support you, bebi, and I’ll always be rooting for you, my future doctor.
+<br><br>
+
+I love you so much. 💕
+    </p>
+
+</div>
+
+</div>
+
+
+<script>
+function checkPassword() {
+
+    const pass = document.getElementById("password").value;
+
+    if (pass === "01-27-2026") {
+
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+
+    } else {
+
+        document.getElementById("error").innerText = "Wrong password 😢 Try again.";
+
+    }
+}
+
+function openBox() {
+
+    document.getElementById("box").classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("appreciation").style.display = "block";
+    }, 1000);
+}
+
+function openLetter() {
+
+    document.getElementById("letter").style.display = "block";
+    window.scrollTo(0, document.body.scrollHeight);
+
+    startTulips(); // 🌷 Start floating tulips
+}
+
+/* 🌷 Floating Tulips Function */
+function startTulips() {
+
+    setInterval(() => {
+
+        const tulip = document.createElement("div");
+        tulip.className = "tulip";
+        tulip.innerText = "🌷";
+
+        tulip.style.left = Math.random() * 100 + "vw";
+        tulip.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+        document.body.appendChild(tulip);
+
+        setTimeout(() => {
+            tulip.remove();
+        }, 7000);
+
+    }, 500);
+}
+</script>
+
+</body>
+</html>
